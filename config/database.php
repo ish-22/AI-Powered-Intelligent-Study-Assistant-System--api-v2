@@ -57,7 +57,10 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA') ?: (file_exists(base_path('isrgrootx1.pem')) ? base_path('isrgrootx1.pem') : null),
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA') ?: (
+                    file_exists('/var/task/isrgrootx1.pem') ? '/var/task/isrgrootx1.pem' :
+                    (file_exists(base_path('isrgrootx1.pem')) ? base_path('isrgrootx1.pem') : null)
+                ),
                 PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => true,
             ]) : [],
         ],
