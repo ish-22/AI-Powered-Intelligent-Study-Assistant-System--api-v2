@@ -8,6 +8,7 @@ if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']) || getenv('VERCEL')) {
         $storagePath . '/framework/cache/data',
         $storagePath . '/framework/sessions',
         $storagePath . '/logs',
+        $storagePath . '/app',
         $storagePath . '/app/public',
     ];
 
@@ -20,6 +21,10 @@ if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']) || getenv('VERCEL')) {
     $_ENV['LARAVEL_STORAGE_PATH'] = $storagePath;
     $_SERVER['LARAVEL_STORAGE_PATH'] = $storagePath;
     putenv("LARAVEL_STORAGE_PATH={$storagePath}");
+
+    // Force HTTPS scheme so generated URLs are correct
+    $_SERVER['HTTPS'] = 'on';
+    $_SERVER['HTTP_X_FORWARDED_PROTO'] = 'https';
 }
 
 require __DIR__.'/../public/index.php';
